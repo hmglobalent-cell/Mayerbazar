@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f5b">
+<title>Mayer Bazar | মায়ের বাজার</title>
+<style>
+:root{--green:#087f5b;--dark:#12372c;--gold:#f4b942;--bg:#f5f7f5;--muted:#66756e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#18251f}
+header{background:linear-gradient(120deg,#075b43,#0b9468);color:white;padding:18px 5%;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #0002}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1150px;margin:auto}.brand{font-size:25px;font-weight:850;line-height:1.15}.brand small{display:block;font-size:13px;font-weight:500;opacity:.9}
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:14px}.hero{max-width:1150px;margin:26px auto;padding:35px 5%;border-radius:22px;background:linear-gradient(110deg,#e3f6ed,#fff5db);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+.hero h1{font-size:clamp(28px,5vw,46px);color:var(--dark);margin:0 0 12px}.hero p{color:#52645b;line-height:1.7}.hero .art{font-size:100px;text-align:center}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;background:var(--green);color:white;text-decoration:none;font-weight:700;cursor:pointer}.btn.gold{background:var(--gold);color:#342600}
+main{max-width:1150px;margin:auto;padding:0 5% 40px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.sectionhead h2{margin:0;color:var(--dark)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid #d5e2da;background:white;padding:8px 13px;border-radius:20px;cursor:pointer}.filter.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border:1px solid #e6ece8;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #163d2b0a}.photo{height:145px;background:#e7f3ec;display:grid;place-items:center;font-size:65px}.info{padding:13px}.info h3{font-size:16px;margin:0 0 7px}.price{font-weight:800;color:var(--green);margin-bottom:10px}.info button{width:100%}
+.cart{background:white;border-radius:16px;padding:18px;margin-top:26px;border:1px solid #e4ebe6}.cartrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1ee}.cartrow button{border:0;background:#fee;color:#a22;border-radius:6px;padding:4px 8px}
+.checkout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}input,textarea,select{width:100%;padding:12px;border:1px solid #d6e0d9;border-radius:9px;font:inherit;background:#fff}.wide{grid-column:1/-1}
+.note{background:#fff8e8;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#5b4a20;margin-top:15px;font-size:14px}
+footer{background:#12372c;color:#e6f3ec;padding:25px 5%;text-align:center;line-height:1.8}footer a{color:#ffe19a}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero .art{font-size:75px}.checkout{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:390px){.grid{gap:9px}.photo{height:115px}.info{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">🛍️ MAYER BAZAR<small>মায়ের বাজার • ঘরের প্রয়োজনীয় সব পণ্য</small></div><nav><a href="#products">পণ্য</a><a href="#order">অর্ডার</a><a href="#contact">যোগাযোগ</a></nav><a class="btn gold" href="#order">কার্ট (<span id="count">0</span>)</a></div></header>
+<section class="hero"><div><h1>ঘরের সব প্লাস্টিক পণ্য, এক জায়গায়</h1><p>বালতি, মগ, ঝুড়ি, গামলা, রান্নাঘরের সামগ্রীসহ নিত্যপ্রয়োজনীয় পণ্য সহজে অর্ডার করুন।</p><a class="btn" href="#products">পণ্য দেখুন</a></div><div class="art">🧺 🪣</div></section>
+<main>
+<div class="sectionhead" id="products"><h2>আমাদের পণ্য</h2><span style="color:var(--muted);font-size:13px">বিভিন্ন সাইজ ও রঙের পণ্য — প্রদর্শিত দাম নমুনা, অর্ডারের আগে নিশ্চিত করুন</span></div>
+<input id="searchBox" placeholder="পণ্যের নাম লিখে খুঁজুন..." oninput="render()" style="margin:0 0 14px">
+<div class="filters" id="filters"></div>
+<p id="resultCount" style="color:var(--muted);font-size:13px"></p>
+<div class="grid" id="grid"></div>
+<section class="cart" id="order"><div class="sectionhead"><h2>আপনার অর্ডার</h2><strong>মোট: ৳<span id="total">0</span></strong></div><div id="cartitems">এখনো কোনো পণ্য যোগ করেননি।</div>
+<div class="checkout">
+<input id="customer" placeholder="আপনার নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+<textarea class="wide" id="address" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা"></textarea>
+<select id="payment" class="wide"><option>ক্যাশ অন ডেলিভারি</option><option>bKash / Nagad (অর্ডার নিশ্চিত করে পেমেন্ট)</option></select>
+<button class="btn wide" onclick="sendOrder()">WhatsApp-এ অর্ডার পাঠান</button>
+</div><div class="note">অনলাইন পেমেন্ট: bKash/Nagad পেমেন্ট গ্রহণের আগে দোকানের মার্চেন্ট/পার্সোনাল পেমেন্ট নম্বর এখানে যোগ করতে হবে। এই নমুনা সাইটে এখনো স্বয়ংক্রিয় পেমেন্ট গেটওয়ে যুক্ত নেই।</div>
+</section>
+</main>
+<footer id="contact"><strong>MAYER BAZAR | মায়ের বাজার</strong><br>📞 01930826433<br>📍 নন্দনপুর বাজার, বুধল-৩৪৩০, ব্রাহ্মণবাড়িয়া সদর, ব্রাহ্মণবাড়িয়া<br><a href="https://wa.me/8801930826433">WhatsApp-এ যোগাযোগ করুন</a><br><small>© Mayer Bazar</small></footer>
+<script>
+const baseProducts=[
+["প্লাস্টিক বালতি","প্লাস্টিক পণ্য",180,"🪣",["ছোট","মাঝারি","বড়","ঢাকনাসহ"]],
+["প্লাস্টিক মগ","প্লাস্টিক পণ্য",45,"🥤",["ছোট","মাঝারি","বড়"]],
+["প্লাস্টিক গামলা","প্লাস্টিক পণ্য",120,"🧺",["ছোট","মাঝারি","বড়"]],
+["প্লাস্টিক ঝুড়ি","প্লাস্টিক পণ্য",150,"🧺",["ছোট","মাঝারি","বড়","ঢাকনাসহ"]],
+["স্টোরেজ বক্স","প্লাস্টিক পণ্য",250,"📦",["ছোট","মাঝারি","বড়","স্বচ্ছ"]],
+["প্লাস্টিক চেয়ার","প্লাস্টিক পণ্য",650,"🪑",["সাধারণ","হাতলসহ","শিশুদের"]],
+["প্লাস্টিক স্টুল","প্লাস্টিক পণ্য",280,"🪑",["ছোট","মাঝারি","বড়"]],
+["প্লাস্টিক জগ","প্লাস্টিক পণ্য",130,"🫗",["১ লিটার","১.৫ লিটার","২ লিটার"]],
+["পানির ড্রাম","প্লাস্টিক পণ্য",550,"🛢️",["১০ লিটার","২০ লিটার","৩০ লিটার"]],
+["কাপড় রাখার ঝুড়ি","প্লাস্টিক পণ্য",300,"🧺",["ছোট","মাঝারি","বড়"]],
+["প্লাস্টিক ট্রে","প্লাস্টিক পণ্য",170,"🧺",["ছোট","মাঝারি","বড়"]],
+["প্লাস্টিক টিফিন বক্স","প্লাস্টিক পণ্য",160,"🍱",["এক খোপ","দুই খোপ","তিন খোপ"]],
+["প্লাস্টিক পানির বোতল","প্লাস্টিক পণ্য",100,"🧴",["৫০০ মিলি","১ লিটার","১.৫ লিটার"]],
+["প্লাস্টিক ডাস্টবিন","প্লাস্টিক পণ্য",220,"🗑️",["ছোট","মাঝারি","বড়","ঢাকনাসহ"]],
+["প্লাস্টিক মসলার র‍্যাক","প্লাস্টিক পণ্য",350,"🧂",["৩ তাক","৪ তাক","৫ তাক"]],
+["থালা","থালা-বাসন",80,"🍽️",["ছোট","মাঝারি","বড়"]],
+["বাটি","থালা-বাসন",60,"🥣",["ছোট","মাঝারি","বড়"]],
+["গ্লাস","থালা-বাসন",35,"🥛",["ছোট","মাঝারি","বড়"]],
+["কাপ ও সসার সেট","থালা-বাসন",260,"☕",["২ পিস","৪ পিস","৬ পিস"]],
+["স্টিলের থালা","থালা-বাসন",180,"🍽️",["ছোট","মাঝারি","বড়"]],
+["স্টিলের বাটি","থালা-বাসন",90,"🥣",["ছোট","মাঝারি","বড়"]],
+["প্লেট সেট","থালা-বাসন",320,"🍽️",["৪ পিস","৬ পিস","১২ পিস"]],
+["চামচ সেট","থালা-বাসন",120,"🥄",["৬ পিস","১২ পিস","২৪ পিস"]],
+["জগ ও গ্লাস সেট","থালা-বাসন",280,"🫗",["৫ পিস","৭ পিস","৯ পিস"]],
+["হাঁড়ি","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",450,"🍲",["ছোট","মাঝারি","বড়"]],
+["পাতিল","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",550,"🍲",["১ লিটার","২ লিটার","৩ লিটার","৫ লিটার"]],
+["কড়াই","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",650,"🥘",["ছোট","মাঝারি","বড়"]],
+["ফ্রাইপ্যান","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",480,"🍳",["২০ সেমি","২৪ সেমি","২৮ সেমি"]],
+["ঢাকনা","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",120,"🥘",["ছোট","মাঝারি","বড়"]],
+["প্রেশার কুকার","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",1600,"🍲",["৩ লিটার","৫ লিটার","৭ লিটার"]],
+["খুন্তি","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",100,"🥄",["স্টিল","নাইলন","কাঠ"]],
+["ছুরি","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",120,"🔪",["ছোট","মাঝারি","বড়"]],
+["কাটিং বোর্ড","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",180,"🪵",["ছোট","মাঝারি","বড়"]],
+["তালা","তালা ও নিরাপত্তা সামগ্রী",180,"🔒",["ছোট","মাঝারি","বড়"]],
+["বড় তালা","তালা ও নিরাপত্তা সামগ্রী",280,"🔐",["৪০ মিমি","৫০ মিমি","৬০ মিমি"]],
+["ড্রয়ার লক","তালা ও নিরাপত্তা সামগ্রী",150,"🔒",["সাধারণ","চাবিসহ"]],
+["দরজার ছিটকিনি","তালা ও নিরাপত্তা সামগ্রী",130,"🚪",["ছোট","মাঝারি","বড়"]],
+["মশলার কৌটা","কিচেন ও ঘরোয়া সামগ্রী",160,"🫙",["একক","৬ পিস সেট","১২ পিস সেট"]],
+["চালনি","কিচেন ও ঘরোয়া সামগ্রী",90,"🥣",["ছোট","মাঝারি","বড়"]],
+["ঝাঁঝরি","কিচেন ও ঘরোয়া সামগ্রী",130,"🥄",["ছোট","মাঝারি","বড়"]],
+["কিচেন র‍্যাক","কিচেন ও ঘরোয়া সামগ্রী",450,"🗄️",["২ তাক","৩ তাক","৪ তাক"]],
+["থার্মো ফ্লাস্ক","কিচেন ও ঘরোয়া সামগ্রী",650,"🧴",["৫০০ মিলি","১ লিটার","১.৫ লিটার"]],
+["লাঞ্চ বক্স","কিচেন ও ঘরোয়া সামগ্রী",220,"🍱",["ছোট","মাঝারি","বড়"]],
+["ডিশ ওয়াশ ব্রাশ","কিচেন ও ঘরোয়া সামগ্রী",50,"🧽",["সাধারণ","হ্যান্ডেলসহ"]],
+["মেঝে মোছার মপ","পরিষ্কার-পরিচ্ছন্নতা",280,"🧹",["সাধারণ","স্পিন মপ"]],
+["ঝাড়ু","পরিষ্কার-পরিচ্ছন্নতা",90,"🧹",["ছোট","মাঝারি","বড়"]],
+["ডাস্টপ্যান","পরিষ্কার-পরিচ্ছন্নতা",70,"🧹",["সাধারণ","ঢাকনাসহ"]],
+["কাপড় শুকানোর ক্লিপ","পরিষ্কার-পরিচ্ছন্নতা",60,"🧺",["১২ পিস","২৪ পিস","৩৬ পিস"]],
+["বাথরুম মগ","বাথরুম সামগ্রী",45,"🚿",["ছোট","মাঝারি","বড়"]],
+["সাবানদানি","বাথরুম সামগ্রী",65,"🧼",["সাধারণ","ঢাকনাসহ"]],
+["টুথব্রাশ হোল্ডার","বাথরুম সামগ্রী",100,"🪥",["২ স্লট","৪ স্লট","৬ স্লট"]],
+["বাথরুম স্টুল","বাথরুম সামগ্রী",260,"🪑",["ছোট","মাঝারি"]],
+["প্লাস্টিক হ্যাঙ্গার","ঘর সাজানো ও স্টোরেজ",25,"👕",["একক","৬ পিস","১২ পিস"]],
+["জুতার র‍্যাক","ঘর সাজানো ও স্টোরেজ",650,"👟",["৩ তাক","৪ তাক","৫ তাক"]],
+["ড্রয়ার অর্গানাইজার","ঘর সাজানো ও স্টোরেজ",320,"🗃️",["ছোট","মাঝারি","বড়"]],
+["ফুলের টব","ঘর সাজানো ও স্টোরেজ",80,"🪴",["ছোট","মাঝারি","বড়"]],
+["প্লাস্টিক টেবিল","ফার্নিচার",950,"🪑",["ছোট","মাঝারি","বড়"]],
+["শিশুদের চেয়ার","ফার্নিচার",350,"🪑",["ছোট","রঙিন"]],
+["ফোল্ডিং স্টুল","ফার্নিচার",420,"🪑",["ছোট","বড়"]]
+];
+const products=[];
+const colours=["লাল","নীল","সবুজ","গোলাপি","সাদা","কালো","মিক্স রঙ"];
+baseProducts.forEach((item,idx)=>{
+ const [name,cat,price,emoji,variants]=item;
+ variants.forEach((variant,j)=>{
+   colours.forEach((colour,k)=>{
+     products.push({name:`${name} — ${variant} — ${colour}`,price:price+(j*15)+(k*5),cat,emoji});
+   });
+ });
+});
+// আরও বিভিন্ন পণ্য-ভ্যারিয়েন্ট যোগ করে বড় ক্যাটালগ তৈরি; প্রতিটি নামের সঙ্গে ধরন/সাইজ/রঙ দেখানো হয়।
+const extraFamilies=[
+["খাবার রাখার কন্টেইনার","প্লাস্টিক পণ্য",190,"📦"],
+["পানির বোতল","প্লাস্টিক পণ্য",110,"🧴"],
+["বাচ্চাদের প্লেট সেট","থালা-বাসন",240,"🍽️"],
+["স্টিলের গ্লাস","থালা-বাসন",75,"🥛"],
+["ননস্টিক পাতিল","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",720,"🍲"],
+["রান্নার চামচ সেট","হাঁড়ি-পাতিল ও রান্নার সামগ্রী",180,"🥄"],
+["কম্বিনেশন তালা","তালা ও নিরাপত্তা সামগ্রী",350,"🔐"],
+["ক্যাবিনেট লক","তালা ও নিরাপত্তা সামগ্রী",160,"🔒"],
+["ফ্রিজ অর্গানাইজার","কিচেন ও ঘরোয়া সামগ্রী",210,"🧊"],
+["আইস ট্রে","কিচেন ও ঘরোয়া সামগ্রী",80,"🧊"],
+["লন্ড্রি বাস্কেট","পরিষ্কার-পরিচ্ছন্নতা",320,"🧺"],
+["পানি রাখার ট্যাংক","প্লাস্টিক পণ্য",1800,"🛢️"]
+];
+const sizes=["মিনি","ছোট","মাঝারি","বড়","এক্সএল","১ পিস","২ পিস সেট","৪ পিস সেট"];
+extraFamilies.forEach(([name,cat,price,emoji],i)=>{
+ sizes.forEach((size,j)=>colours.forEach((colour,k)=>{
+  products.push({name:`${name} — ${size} — ${colour}`,cat,price:price+j*25+k*10,emoji});
+ }));
+});
+
+let cart={};let active="সব";
+const cats=["সব",...new Set(products.map(p=>p.cat))];
+document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${c==="সব"?"active":""}" onclick="filterProducts('${c}',this)">${c}</button>`).join("");
+function render(){const term=(document.getElementById("searchBox")?.value||"").trim().toLowerCase();
+let list=products.map((p,i)=>({...p,i})).filter(p=>(active==="সব"||p.cat===active)&&(!term||p.name.toLowerCase().includes(term)||p.cat.toLowerCase().includes(term)));
+document.getElementById("resultCount").textContent=`${list.length}টি পণ্য দেখানো হচ্ছে (মোট ক্যাটালগ: ${products.length}টি ভ্যারিয়েন্ট)`;
+document.getElementById("grid").innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="price">৳${p.price}</div><button class="btn" onclick="add(${p.i})">কার্টে যোগ করুন</button></div></article>`).join("");
+let ids=Object.keys(cart);document.getElementById("cartitems").innerHTML=ids.length?ids.map(id=>`<div class="cartrow"><span>${products[id].name} × ${cart[id]}</span><span>৳${products[id].price*cart[id]} <button onclick="removeItem(${id})">বাদ</button></span></div>`).join(""):"এখনো কোনো পণ্য যোগ করেননি।";
+let total=ids.reduce((s,id)=>s+products[id].price*cart[id],0);document.getElementById("total").textContent=total;document.getElementById("count").textContent=ids.reduce((s,id)=>s+cart[id],0)}
+function add(i){cart[i]=(cart[i]||0)+1;render()}function removeItem(i){delete cart[i];render()}
+function filterProducts(c,b){active=c;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
+function sendOrder(){let ids=Object.keys(cart);if(!ids.length){alert("আগে পণ্য কার্টে যোগ করুন।");return}let name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();if(!name||!phone||!address){alert("নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।");return}
+let lines=ids.map(i=>`${products[i].name} × ${cart[i]} = ৳${products[i].price*cart[i]}`).join("%0A");let total=ids.reduce((s,i)=>s+products[i].price*cart[i],0);
+let msg=`নতুন অর্ডার - Mayer Bazar%0Aনাম: ${encodeURIComponent(name)}%0Aফোন: ${encodeURIComponent(phone)}%0Aঠিকানা: ${encodeURIComponent(address)}%0Aপেমেন্ট: ${encodeURIComponent(document.getElementById("payment").value)}%0A${lines}%0Aমোট: ৳${total}`;
+window.open("https://wa.me/8801930826433?text="+msg,"_blank")}
+render();
+</script>
+</body></html>
